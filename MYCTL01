@@ -1,0 +1,7 @@
+  DEFINE CLUSTER(NAME(TECN096.JCL.ASSMT04.INVNT.KSDS) -                 00010000
+   TRACK(5,5) -                                                         00020000
+   RECORDSIZE(80,80) -                                                  00030000
+   VOLUME(ZAPRD4) -                                                     00040000
+   KEYS(20,0) -                                                         00050000
+   INDEXED)                                                             00060000
+

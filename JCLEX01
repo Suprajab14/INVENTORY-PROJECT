@@ -1,0 +1,79 @@
+//TECN096A JOB NOTIFY=&SYSUID                                           
+//DSCRT PROC                                                            
+//STEP001 EXEC PGM=IEFBR14                                              
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT DD SYSOUT=*                                                    
+//SYSIN DD DUMMY                                                        
+//DD01 DD DSN=&DSNAME..PS2,DISP=(MOD,DELETE,DELETE),SPACE=(TRK,(1,1))   
+//DD02 DD DSN=&DSNAME..PS3,DISP=(MOD,DELETE,DELETE),SPACE=(TRK,(1,1))   
+//DD03 DD DSN=&DSNAME..PS4,DISP=(MOD,DELETE,DELETE),SPACE=(TRK,(1,1))   
+//DD04 DD DSN=&DSNAME..PS5,DISP=(MOD,DELETE,DELETE),SPACE=(TRK,(1,1))   
+//DD05 DD DSN=&DSNAME..PS6,DISP=(MOD,DELETE,DELETE),SPACE=(TRK,(1,1))   
+//STEP002 EXEC PGM=IEFBR14                                              
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT DD SYSOUT=*                                                    
+//SYSIN DD DUMMY                                                        
+//DD01 DD DSN=&DSNAME..PS2,DISP=(NEW,CATLG,DELETE),SPACE=(TRK,(1,1)),   
+//        DCB=(RECFM=FB,LRECL=80,BLKSIZE=800)                           
+//DD02 DD DSN=&DSNAME..PS3,DISP=(NEW,CATLG,DELETE),SPACE=(TRK,(1,1)),  
+//        DCB=(RECFM=FB,LRECL=80,BLKSIZE=800)                           
+//DD03 DD DSN=&DSNAME..PS4,DISP=(NEW,CATLG,DELETE),SPACE=(TRK,(1,1)),   
+//        DCB=(RECFM=FB,LRECL=80,BLKSIZE=800)                           
+//DD04 DD DSN=&DSNAME..PS5,DISP=(NEW,CATLG,DELETE),SPACE=(TRK,(1,1)),   
+//        DCB=(RECFM=FB,LRECL=80,BLKSIZE=800)                           
+//DD05 DD DSN=&DSNAME..PS6,DISP=(NEW,CATLG,DELETE),SPACE=(TRK,(1,1)),   
+//        DCB=(RECFM=FB,LRECL=80,BLKSIZE=800)                           
+// PEND                                                                 
+//STEP003 EXEC DSCRT,DSNAME=TECN096.JCL.ASSMT04.INVNT                   
+//STEP010 EXEC PGM=SORT                                                 
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT DD SYSOUT=*                                                    
+//SORTIN DD DSN=TECN096.JCL.ASSMT04.INVNT.PS1,DISP=SHR                  
+//SORTOUT DD DSN=TECN096.JCL.ASSMT04.INVNT.PS2,DISP=SHR                 
+//SYSIN DD *                                                            
+  SORT FIELDS=(1,20,CH,A,29,2,ZD,D),SKIPREC=1                           
+    OMIT COND=(48,21,CH,EQ,C'   ')                                      
+/*                                                                      
+//STEP020 EXEC PGM=SORT                                                 
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT DD SYSOUT=*                                                    
+//SORTIN DD DSN=TECN096.JCL.ASSMT04.INVNT.PS2,DISP=SHR                  
+//SORTOUT DD DSN=TECN096.JCL.ASSMT04.INVNT.PS3,DISP=SHR                 
+//SYSIN DD *                                                            
+  SORT FIELDS=COPY                                                      
+  INCLUDE COND=(29,2,ZD,GT,50)                                          
+/*                                                                      
+//STEP030 EXEC PGM=SORT                                                 
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT  DD SYSOUT=*                                                   
+//SORTIN  DD DSN=TECN096.JCL.ASSMT04.INVNT.PS2,DISP=SHR                 
+//SORTOUT DD DSN=TECN096.JCL.ASSMT04.INVNT.PS4,DISP=SHR                 
+//SYSIN DD *                                                            
+  SORT FIELDS=COPY                                                      
+  INCLUDE COND=(32,15,CH,EQ,C'JAPAN',OR,                                
+               32,15,CH,EQ,C'MOROCCO',OR,                               
+               32,15,CH,EQ,C'PHILIPPINES',OR,                           
+               32,15,SS,EQ,C'MALAYSIA')                                 
+  OUTREC FIELDS=(48,21,X,32,15,X,29,2,ZD,MUL,70,2,ZD)                   
+/*                                                                      
+//STEP040 EXEC PGM=SORT                                                 
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT DD SYSOUT=*                                                    
+//SORTIN DD DSN=TECN096.JCL.ASSMT04.INVNT.PS2,DISP=SHR                  
+//SORTOUT DD DSN=TECN096.JCL.ASSMT04.INVNT.PS5,DISP=SHR                 
+//SYSIN DD *                                                            
+  SORT FIELDS=COPY                                                      
+  OUTFIL REMOVECC,                                                      
+  HEADER1=(12:C'***INVNT DETAILS***'),                                  
+  TRAILER1=(2:C'TOTAL NUMBER OF ITEM_QTYS:',TOT=(29,2,ZD,M11,LENGTH=4)) 
+/*                                                                      
+//STEP050 EXEC PGM=SORT                                                 
+//SYSPRINT DD SYSOUT=*                                                  
+//SYSOUT DD SYSOUT=*                                                    
+//SORTIN DD DSN=TECN096.JCL.ASSMT04.INVNT.PS2,DISP=SHR                  
+//SORTOUT DD DSN=TECN096.JCL.ASSMT04.INVNT.PS6,DISP=SHR                 
+//SYSIN DD *                                                            
+  SORT FIELDS=COPY                                                      
+  OUTFIL FINDREP=(IN=C'HOS',OUT=C'INV',STARTPOS=22,ENDPOS=27)           
+/*                                                                      
+
